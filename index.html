@@ -1,0 +1,1703 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同房识别实验</title>
+  <style>
+    :root {
+      --bg: #eef2f8;
+      --paper: #f8fafc;
+      --card: rgba(255, 255, 255, 0.92);
+      --line: #d7dfeb;
+      --ink: #152033;
+      --muted: #5f6f86;
+      --blue: #2563eb;
+      --blue-soft: #ebf3ff;
+      --teal: #0f9f8f;
+      --teal-soft: #e7f8f3;
+      --orange: #d97706;
+      --orange-soft: #fff4e6;
+      --slate: #0f172a;
+      --shadow: 0 18px 48px rgba(21, 32, 51, 0.12);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(15, 159, 143, 0.1), transparent 24%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+
+    .page {
+      width: 1600px;
+      margin: 0 auto;
+      padding: 26px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(248, 250, 252, 0.96));
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      margin-bottom: 18px;
+    }
+
+    .hero-main,
+    .hero-side,
+    .section-card,
+    .evidence-case {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: var(--card);
+      box-shadow: 0 12px 32px rgba(21, 32, 51, 0.08);
+    }
+
+    .hero-main {
+      padding: 28px 30px 30px;
+      background:
+        linear-gradient(135deg, rgba(37, 99, 235, 0.08), transparent 40%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.9));
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1.18;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .hero-lead {
+      margin: 14px 0 0;
+      max-width: 1180px;
+      color: #3d4b62;
+      font-size: 17px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .hero-rule {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-rule span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: #27415f;
+      background: #f8fafc;
+      border: 1px solid rgba(215, 223, 235, 0.95);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .flow-section {
+      margin-bottom: 18px;
+    }
+
+    .dataset-section {
+      margin-bottom: 18px;
+    }
+
+    .dataset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 14px;
+    }
+
+    .dataset-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid rgba(215, 223, 235, 0.95);
+    }
+
+    .dataset-label {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .dataset-route {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #172033;
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .dataset-route span {
+      color: var(--blue);
+    }
+
+    .dataset-copy {
+      margin: 10px 0 0;
+      color: #53647c;
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .flow-step {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 16px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid rgba(215, 223, 235, 0.95);
+    }
+
+    .flow-num {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .flow-step h3 {
+      margin: 0 0 6px;
+      color: #172033;
+      font-size: 17px;
+      line-height: 1.35;
+      font-weight: 900;
+    }
+
+    .flow-step p {
+      margin: 0;
+      color: #53647c;
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(147, 197, 253, 0.14);
+      color: #dbeafe;
+      border: 1px solid rgba(147, 197, 253, 0.2);
+    }
+
+    .summary-grid,
+    .value-grid,
+    .strategy-grid {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .quick-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      margin: 0 0 18px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 24px rgba(21, 32, 51, 0.08);
+    }
+
+    .quick-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .quick-nav-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .quick-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #28415f;
+      background: #fff;
+      border: 1px solid rgba(215, 223, 235, 0.95);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .quick-nav a:hover {
+      border-color: rgba(37, 99, 235, 0.32);
+      color: var(--blue);
+    }
+
+    .summary-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .metric-card {
+      padding: 18px;
+    }
+
+    .metric-tone-blue {
+      background: linear-gradient(180deg, var(--blue-soft), rgba(255, 255, 255, 0.95));
+    }
+
+    .metric-tone-teal {
+      background: linear-gradient(180deg, var(--teal-soft), rgba(255, 255, 255, 0.95));
+    }
+
+    .metric-tone-orange {
+      background: linear-gradient(180deg, var(--orange-soft), rgba(255, 255, 255, 0.95));
+    }
+
+    .metric-k {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-v {
+      margin: 0 0 8px;
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .metric-v.blue {
+      color: var(--blue);
+    }
+
+    .metric-v.teal {
+      color: var(--teal);
+    }
+
+    .metric-v.orange {
+      color: var(--orange);
+    }
+
+    .metric-desc {
+      color: #425066;
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .section-card {
+      padding: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      text-align: right;
+    }
+
+    .value-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .value-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: #fff;
+    }
+
+    .value-card.primary {
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.08), #fff 26%);
+    }
+
+    .value-card.secondary {
+      background: linear-gradient(180deg, rgba(15, 159, 143, 0.08), #fff 26%);
+    }
+
+    .value-card h3,
+    .roadmap h3,
+    .costs h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 900;
+    }
+
+    .value-lead {
+      margin: 0 0 16px;
+      color: #425066;
+      font-size: 15px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .bullet-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bullet-list li {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(248, 250, 252, 0.95);
+      color: #243146;
+      font-size: 14px;
+      line-height: 1.55;
+      border: 1px solid rgba(215, 223, 235, 0.9);
+      font-weight: 600;
+    }
+
+    .strategy-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .roadmap-steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .step-num {
+      display: grid;
+      align-content: start;
+      gap: 6px;
+    }
+
+    .step-num strong {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--slate);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .step-num span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .step-body h4 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      line-height: 1.35;
+      font-weight: 900;
+    }
+
+    .step-body p {
+      margin: 0;
+      color: #425066;
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .cost-stack {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .cost-item {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(217, 119, 6, 0.15);
+      background: linear-gradient(180deg, rgba(255, 244, 230, 0.95), #fff);
+    }
+
+    .cost-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #8f4a05;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .cost-item span {
+      color: #654321;
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .result-lines {
+      display: grid;
+      gap: 10px;
+    }
+
+    .result-line {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(147, 197, 253, 0.12);
+      border: 1px solid rgba(147, 197, 253, 0.2);
+    }
+
+    .result-line strong {
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .result-line span {
+      color: #dbeafe;
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .result-line b {
+      color: #fff;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .evidence-section {
+      margin-top: 18px;
+    }
+
+    .evidence-group {
+      margin-top: 18px;
+    }
+
+    .evidence-section > .evidence-group {
+      display: none;
+    }
+
+    #evidence-root .evidence-group {
+      display: block;
+    }
+
+    .group-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .group-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .tag.confirmed {
+      color: #0b7a68;
+      background: #dcf7ef;
+    }
+
+    .tag.suspect {
+      color: #b45309;
+      background: #fff0dd;
+    }
+
+    .tag.negative {
+      color: #991b1b;
+      background: #fee2e2;
+    }
+
+    .tag.unknown {
+      color: #475467;
+      background: #eef2f7;
+    }
+
+    .evidence-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .evidence-case {
+      overflow: hidden;
+    }
+
+    .case-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.94), rgba(255, 255, 255, 0.96));
+    }
+
+    .case-top h4 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .case-meta span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff4fb;
+      color: #435168;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .score-box {
+      min-width: 112px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0.04));
+      color: var(--blue);
+    }
+
+    .score-box strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .score-box span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .comparison-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 0 14px 14px;
+    }
+
+    .comparison-block {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .comparison-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      color: #172033;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .comparison-title span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .source-card {
+      padding: 12px;
+      border-right: 1px solid var(--line);
+    }
+
+    .source-card:last-child {
+      border-right: none;
+    }
+
+    .source-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px 14px 12px;
+    }
+
+    .source-summary-card {
+      border: 1px solid rgba(215, 223, 235, 0.9);
+      border-radius: 16px;
+      background: #f8fafc;
+      padding: 9px 12px;
+    }
+
+    .source-summary-card .source-top {
+      margin-bottom: 4px;
+    }
+
+    .source-summary-card .source-top strong {
+      font-size: 14px;
+    }
+
+    .source-line {
+      margin: 0;
+      color: #435168;
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .source-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .source-top strong {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .source-top span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .image-box {
+      position: relative;
+      max-width: 320px;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #e5ebf3;
+      margin: 0 auto 12px;
+    }
+
+    .image-box img,
+    .image-fallback {
+      width: 100%;
+      height: 100%;
+    }
+
+    .image-box img {
+      display: block;
+      object-fit: cover;
+    }
+
+    .image-fallback {
+      display: none;
+      padding: 18px;
+      background:
+        repeating-linear-gradient(135deg, #eef2f7, #eef2f7 12px, #e2e8f0 12px, #e2e8f0 24px);
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.6;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .image-box.failed img {
+      display: none;
+    }
+
+    .image-box.failed .image-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: left;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .fact {
+      padding: 10px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid rgba(215, 223, 235, 0.85);
+    }
+
+    .fact label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .fact strong {
+      color: #162032;
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 800;
+    }
+
+    .note-bar {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(37, 99, 235, 0.12);
+      background: linear-gradient(180deg, rgba(235, 243, 255, 0.9), rgba(255, 255, 255, 0.96));
+      color: #39506f;
+      font-size: 14px;
+      line-height: 1.65;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1680px) {
+      .page {
+        width: auto;
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .hero,
+      .quick-nav,
+      .summary-grid,
+      .value-grid,
+      .strategy-grid,
+      .dataset-grid,
+      .flow-steps,
+      .cost-stack,
+      .source-summary,
+      .comparison-stack,
+      .pair-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-nav {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .section-head p {
+        text-align: left;
+      }
+
+      .source-card {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .source-card:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" aria-label="实验内容" id="overview">
+      <div class="hero-main">
+        <p class="eyebrow">实验目的</p>
+        <h1>同房识别实验</h1>
+        <p class="hero-lead">验证贝壳与外部来源的高相似候选，是否可以通过规则和图片抽查识别为同房，同时判断同小区归属识别对补充房源治理的价值。</p>
+        <div class="hero-rule" aria-label="实验规则">
+          <span>面积误差 1%</span>
+          <span>总价误差 2%</span>
+          <span>人工抽查真实图片</span>
+          <span>输出同房与同小区治理判断</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card dataset-section" aria-label="实验集选取" id="dataset">
+      <div class="section-head">
+        <h2>实验集选取</h2>
+        <p>以贝壳为基准源，分别验证 qiaofang 与 huida 在不同城市下的跨源同房识别效果。</p>
+      </div>
+      <div class="dataset-grid">
+        <article class="dataset-card">
+          <p class="dataset-label">无锡 city=wx</p>
+          <div class="dataset-route"><span>qiaofang</span> → beike</div>
+          <p class="dataset-copy">外部来源为巧房，基准来源为贝壳。</p>
+        </article>
+        <article class="dataset-card">
+          <p class="dataset-label">合肥 city=hf</p>
+          <div class="dataset-route"><span>huida</span> → beike</div>
+          <p class="dataset-copy">外部来源为辉达，基准来源为贝壳。</p>
+        </article>
+        <article class="dataset-card">
+          <p class="dataset-label">样本选取规则</p>
+          <div class="dataset-route"><span>Top10</span> 同名小区</div>
+          <p class="dataset-copy">每组选择“双来源房源合计最多”的前 10 个同名小区，保证实验样本有足够候选量。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card flow-section" aria-label="实验流程" id="flow">
+      <div class="section-head">
+        <h2>实验流程</h2>
+        <p>先明确规则，再快速跑出候选结果，最后通过人工标注验证候选质量。</p>
+      </div>
+      <div class="flow-steps">
+        <article class="flow-step">
+          <div class="flow-num">1</div>
+          <div>
+            <h3>提出实验方案</h3>
+            <p>确定面积、总价、楼层、户型、图片等判断维度，形成可验证的候选规则。</p>
+          </div>
+        </article>
+        <article class="flow-step">
+          <div class="flow-num">2</div>
+          <div>
+            <h3>技术快速落地</h3>
+            <p>按规则批量匹配贝壳与外部来源，产出高可信候选对和疑似候选对。</p>
+          </div>
+        </article>
+        <article class="flow-step">
+          <div class="flow-num">3</div>
+          <div>
+            <h3>人工数据标注</h3>
+            <p>抽取真实图片和户型图进行人工核验，标记确认同房、疑似同房、非同房或无法判断。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <nav class="quick-nav" aria-label="页面导航">
+      <div class="quick-nav-group">
+        <span class="quick-nav-label">栏目</span>
+        <a href="#overview">实验说明</a>
+        <a href="#dataset">实验集</a>
+        <a href="#flow">实验流程</a>
+        <a href="#metrics">实验数据</a>
+        <a href="#evidence">案例对比</a>
+        <a href="#value">结论价值</a>
+        <a href="#decision">建设决策</a>
+      </div>
+      <div class="quick-nav-group">
+        <span class="quick-nav-label">分类</span>
+        <a href="#group-confirmed">确认同房</a>
+        <a href="#group-suspect">疑似同房</a>
+        <a href="#group-negative">疑似非同房</a>
+        <a href="#group-unknown">无法判断</a>
+      </div>
+    </nav>
+
+    <section class="summary-grid" aria-label="实验数据" id="metrics">
+      <div class="section-card metric-card metric-tone-blue">
+        <p class="metric-k">实验阈值</p>
+        <p class="metric-v blue">1% / 2%</p>
+        <div class="metric-desc">面积误差 1%，总价误差 2%，候选口径偏严格。</div>
+      </div>
+      <div class="section-card metric-card metric-tone-blue">
+        <p class="metric-k">qiaofang 侧</p>
+        <p class="metric-v blue">38%</p>
+        <div class="metric-desc">1270 套外部房源中，488 套在贝壳找到 ≥80 分疑似候选；高可信候选对 776 组，疑似候选对 3580 组。</div>
+      </div>
+      <div class="section-card metric-card metric-tone-teal">
+        <p class="metric-k">huida 侧</p>
+        <p class="metric-v teal">11%</p>
+        <div class="metric-desc">1664 套外部房源中，191 套在贝壳找到 ≥80 分疑似候选；高可信候选对 268 组，疑似候选对 5556 组。偏低主因是总楼层字段仅 39% 非空，无法和贝壳做有效匹配。</div>
+      </div>
+      <div class="section-card metric-card metric-tone-teal">
+        <p class="metric-k">抽查结论</p>
+        <p class="metric-v teal">30% / 70%</p>
+        <div class="metric-desc">约 30% 与贝壳重复，约 70% 可通过同小区识别确认归属，形成补充商品数据。</div>
+      </div>
+      <div class="section-card metric-card metric-tone-orange">
+        <p class="metric-k">标记案例样本</p>
+        <p class="metric-v orange">14 组</p>
+        <div class="metric-desc">11 组确认同房，1 组疑似同房，1 组非同房，1 组无法判断。</div>
+      </div>
+    </section>
+
+    <section class="section-card evidence-section" aria-label="真实抽查图片对比" id="evidence">
+      <div class="section-head">
+        <h2>真实抽查图片对比</h2>
+        <p>仅展示人工已标记案例。实景图只取 living_room_picture，户型图只取 house_type_diagram，分开对比。</p>
+      </div>
+
+      <div id="evidence-root"></div>
+
+      <div class="evidence-group">
+        <div class="group-head">
+          <h3 class="group-title">确认同房</h3>
+          <span class="tag confirmed">5 组样例</span>
+        </div>
+        <div class="evidence-list">
+          <article class="evidence-case">
+            <div class="case-top">
+              <div>
+                <h4>样例 11 · 朗诗太湖绿珺花园</h4>
+                <div class="case-meta">
+                  <span>人工结论：确认同房</span>
+                  <span>面积：136.21㎡</span>
+                  <span>总价：260 万</span>
+                </div>
+              </div>
+              <div class="score-box">
+                <strong>95.7</strong>
+                <span>候选得分</span>
+              </div>
+            </div>
+            <div class="pair-grid">
+              <section class="source-card">
+                <div class="source-top"><strong>Beike</strong><span>来源 A</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair11-beike.jpg" alt="样例11 贝壳真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair11-beike.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>3室2厅</strong></div>
+                  <div class="fact"><label>楼层</label><strong>中楼层</strong></div>
+                  <div class="fact"><label>总价</label><strong>260 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>136.21㎡</strong></div>
+                </div>
+              </section>
+              <section class="source-card">
+                <div class="source-top"><strong>Qiaofang</strong><span>来源 B</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair11-qiaofang.jpg" alt="样例11 巧房真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair11-qiaofang.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>3室2厅2卫</strong></div>
+                  <div class="fact"><label>楼层</label><strong>19</strong></div>
+                  <div class="fact"><label>总价</label><strong>260 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>136.21㎡</strong></div>
+                </div>
+              </section>
+            </div>
+          </article>
+
+          <article class="evidence-case">
+            <div class="case-top">
+              <div>
+                <h4>样例 12 · 朗诗太湖绿珺花园</h4>
+                <div class="case-meta">
+                  <span>人工结论：确认同房</span>
+                  <span>面积：126.06㎡</span>
+                  <span>总价：329-330 万</span>
+                </div>
+              </div>
+              <div class="score-box">
+                <strong>91.4</strong>
+                <span>候选得分</span>
+              </div>
+            </div>
+            <div class="pair-grid">
+              <section class="source-card">
+                <div class="source-top"><strong>Beike</strong><span>来源 A</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair12-beike.jpg" alt="样例12 贝壳真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair12-beike.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>3室2厅</strong></div>
+                  <div class="fact"><label>楼层</label><strong>高楼层</strong></div>
+                  <div class="fact"><label>总价</label><strong>329 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>126.06㎡</strong></div>
+                </div>
+              </section>
+              <section class="source-card">
+                <div class="source-top"><strong>Qiaofang</strong><span>来源 B</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair12-qiaofang.jpg" alt="样例12 巧房真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair12-qiaofang.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>3室2厅2卫</strong></div>
+                  <div class="fact"><label>楼层</label><strong>27</strong></div>
+                  <div class="fact"><label>总价</label><strong>330 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>126.06㎡</strong></div>
+                </div>
+              </section>
+            </div>
+          </article>
+
+          <article class="evidence-case">
+            <div class="case-top">
+              <div>
+                <h4>样例 14 · 朗诗太湖绿珺花园</h4>
+                <div class="case-meta">
+                  <span>人工结论：确认同房</span>
+                  <span>面积：102.38㎡</span>
+                  <span>总价：248 万</span>
+                </div>
+              </div>
+              <div class="score-box">
+                <strong>91.4</strong>
+                <span>候选得分</span>
+              </div>
+            </div>
+            <div class="pair-grid">
+              <section class="source-card">
+                <div class="source-top"><strong>Beike</strong><span>来源 A</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair14-beike.jpg" alt="样例14 贝壳真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair14-beike.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>3室2厅</strong></div>
+                  <div class="fact"><label>楼层</label><strong>中楼层</strong></div>
+                  <div class="fact"><label>总价</label><strong>248 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>102.38㎡</strong></div>
+                </div>
+              </section>
+              <section class="source-card">
+                <div class="source-top"><strong>Qiaofang</strong><span>来源 B</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair14-qiaofang.jpg" alt="样例14 巧房真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair14-qiaofang.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>3室2厅1卫</strong></div>
+                  <div class="fact"><label>楼层</label><strong>12</strong></div>
+                  <div class="fact"><label>总价</label><strong>248 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>102.38㎡</strong></div>
+                </div>
+              </section>
+            </div>
+          </article>
+
+          <article class="evidence-case">
+            <div class="case-top">
+              <div>
+                <h4>样例 24 · 长江国际雅园</h4>
+                <div class="case-meta">
+                  <span>人工结论：确认同房</span>
+                  <span>面积：98.92㎡</span>
+                  <span>总价：132 万</span>
+                </div>
+              </div>
+              <div class="score-box">
+                <strong>91.4</strong>
+                <span>候选得分</span>
+              </div>
+            </div>
+            <div class="pair-grid">
+              <section class="source-card">
+                <div class="source-top"><strong>Beike</strong><span>来源 A</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair24-beike.jpg" alt="样例24 贝壳真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair24-beike.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>2室2厅</strong></div>
+                  <div class="fact"><label>楼层</label><strong>中楼层</strong></div>
+                  <div class="fact"><label>总价</label><strong>132 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>98.92㎡</strong></div>
+                </div>
+              </section>
+              <section class="source-card">
+                <div class="source-top"><strong>Qiaofang</strong><span>来源 B</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair24-qiaofang.jpg" alt="样例24 巧房真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair24-qiaofang.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>2室2厅1卫</strong></div>
+                  <div class="fact"><label>楼层</label><strong>12</strong></div>
+                  <div class="fact"><label>总价</label><strong>132 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>98.92㎡</strong></div>
+                </div>
+              </section>
+            </div>
+          </article>
+
+          <article class="evidence-case">
+            <div class="case-top">
+              <div>
+                <h4>样例 19 · 西园里</h4>
+                <div class="case-meta">
+                  <span>人工结论：确认同房</span>
+                  <span>面积：46.30-46.31㎡</span>
+                  <span>总价：42-42.5 万</span>
+                </div>
+              </div>
+              <div class="score-box">
+                <strong>91.4</strong>
+                <span>候选得分</span>
+              </div>
+            </div>
+            <div class="pair-grid">
+              <section class="source-card">
+                <div class="source-top"><strong>Beike</strong><span>来源 A</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair19-beike.jpg" alt="样例19 贝壳真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair19-beike.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>1室1厅</strong></div>
+                  <div class="fact"><label>楼层</label><strong>高楼层</strong></div>
+                  <div class="fact"><label>总价</label><strong>42 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>46.31㎡</strong></div>
+                </div>
+              </section>
+              <section class="source-card">
+                <div class="source-top"><strong>Qiaofang</strong><span>来源 B</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair19-qiaofang.jpg" alt="样例19 巧房真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair19-qiaofang.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>1室1厅1卫</strong></div>
+                  <div class="fact"><label>楼层</label><strong>7</strong></div>
+                  <div class="fact"><label>总价</label><strong>42.5 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>46.3㎡</strong></div>
+                </div>
+              </section>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="evidence-group">
+        <div class="group-head">
+          <h3 class="group-title">疑似同房</h3>
+          <span class="tag suspect">1 组样例</span>
+        </div>
+        <div class="evidence-list">
+          <article class="evidence-case">
+            <div class="case-top">
+              <div>
+                <h4>样例 13 · 朗诗太湖绿珺花园</h4>
+                <div class="case-meta">
+                  <span>人工结论：疑似同房</span>
+                  <span>面积：158.68㎡</span>
+                  <span>总价：287 万</span>
+                </div>
+              </div>
+              <div class="score-box">
+                <strong>91.4</strong>
+                <span>候选得分</span>
+              </div>
+            </div>
+            <div class="pair-grid">
+              <section class="source-card">
+                <div class="source-top"><strong>Beike</strong><span>来源 A</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair13-beike.jpg" alt="样例13 贝壳真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair13-beike.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>4室2厅</strong></div>
+                  <div class="fact"><label>楼层</label><strong>高楼层</strong></div>
+                  <div class="fact"><label>总价</label><strong>287 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>158.68㎡</strong></div>
+                </div>
+              </section>
+              <section class="source-card">
+                <div class="source-top"><strong>Qiaofang</strong><span>来源 B</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair13-qiaofang.jpg" alt="样例13 巧房真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair13-qiaofang.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>4室2厅2卫</strong></div>
+                  <div class="fact"><label>楼层</label><strong>29</strong></div>
+                  <div class="fact"><label>总价</label><strong>287 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>158.68㎡</strong></div>
+                </div>
+              </section>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="evidence-group">
+        <div class="group-head">
+          <h3 class="group-title">疑似非同房</h3>
+          <span class="tag negative">2 组样例</span>
+        </div>
+        <div class="evidence-list">
+          <article class="evidence-case">
+            <div class="case-top">
+              <div>
+                <h4>样例 1 · 五洲国际工业博览城</h4>
+                <div class="case-meta">
+                  <span>人工结论：疑似非同房</span>
+                  <span>面积：49.31-50㎡</span>
+                  <span>总价：35 万</span>
+                </div>
+              </div>
+              <div class="score-box">
+                <strong>95.7</strong>
+                <span>候选得分</span>
+              </div>
+            </div>
+            <div class="pair-grid">
+              <section class="source-card">
+                <div class="source-top"><strong>Beike</strong><span>来源 A</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair1-beike.png" alt="样例1 贝壳真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair1-beike.png</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>2室1厅</strong></div>
+                  <div class="fact"><label>楼层</label><strong>高楼层</strong></div>
+                  <div class="fact"><label>总价</label><strong>35 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>49.31㎡</strong></div>
+                </div>
+              </section>
+              <section class="source-card">
+                <div class="source-top"><strong>Qiaofang</strong><span>来源 B</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair1-qiaofang.jpg" alt="样例1 巧房真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair1-qiaofang.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>2室1厅1卫</strong></div>
+                  <div class="fact"><label>楼层</label><strong>16</strong></div>
+                  <div class="fact"><label>总价</label><strong>35 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>50㎡</strong></div>
+                </div>
+              </section>
+            </div>
+          </article>
+
+          <article class="evidence-case">
+            <div class="case-top">
+              <div>
+                <h4>样例 5 · 五洲国际工业博览城</h4>
+                <div class="case-meta">
+                  <span>人工结论：疑似非同房</span>
+                  <span>面积：60㎡</span>
+                  <span>总价：40 万</span>
+                </div>
+              </div>
+              <div class="score-box">
+                <strong>91.4</strong>
+                <span>候选得分</span>
+              </div>
+            </div>
+            <div class="pair-grid">
+              <section class="source-card">
+                <div class="source-top"><strong>Beike</strong><span>来源 A</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair5-beike.jpg" alt="样例5 贝壳真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair5-beike.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>2室2厅</strong></div>
+                  <div class="fact"><label>楼层</label><strong>中楼层</strong></div>
+                  <div class="fact"><label>总价</label><strong>40 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>60㎡</strong></div>
+                </div>
+              </section>
+              <section class="source-card">
+                <div class="source-top"><strong>Qiaofang</strong><span>来源 B</span></div>
+                <div class="image-box">
+                  <img src="assets/same-house-report/pair5-qiaofang.jpg" alt="样例5 巧房真实图片" loading="lazy">
+                  <div class="image-fallback">图片加载失败<br>本地文件：assets/same-house-report/pair5-qiaofang.jpg</div>
+                </div>
+                <div class="fact-grid">
+                  <div class="fact"><label>户型</label><strong>2室2厅2卫</strong></div>
+                  <div class="fact"><label>楼层</label><strong>11</strong></div>
+                  <div class="fact"><label>总价</label><strong>40 万</strong></div>
+                  <div class="fact"><label>面积</label><strong>60㎡</strong></div>
+                </div>
+              </section>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="note-bar">
+        图片差异来自拍摄角度、光线、摆放等因素。高相似候选可作为线索，但同房结论进入生产前仍需人工校验。
+      </div>
+    </section>
+
+    <section class="section-card" aria-label="结论与价值" id="value">
+      <div class="section-head">
+        <h2>结论与价值</h2>
+        <p>实验结果不只说明“能不能识别同房”，也说明外部房源如何进入平台数据体系。</p>
+      </div>
+      <div class="value-grid">
+        <article class="value-card primary">
+          <h3>30% 重复候选：同房识别有价值</h3>
+          <p class="value-lead">可用于去重、主房源归并、聚合展示、跨源比价和相似推荐。</p>
+        </article>
+        <article class="value-card secondary">
+          <h3>70% 非重复候选：同小区识别更关键</h3>
+          <p class="value-lead">贝壳无重复房源仍可通过同小区识别明确小区归属，成为补充商品数据和归属治理基础。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="strategy-grid" aria-label="成本边界与建设路径" id="decision">
+      <article class="section-card costs">
+        <div class="section-head">
+          <h2>成本边界</h2>
+          <p>疑似同房标记进入生产后，需要跟随明确使用场景推进。</p>
+        </div>
+        <div class="cost-stack">
+          <div class="cost-item">
+            <strong>开发成本</strong>
+            <span>标记字段、审核入口、状态流转、结果维护、规则调参。</span>
+          </div>
+          <div class="cost-item">
+            <strong>人工成本</strong>
+            <span>图片差异大，需持续抽检、复核和误判纠正。</span>
+          </div>
+          <div class="cost-item">
+            <strong>当前建议</strong>
+            <span>治理侧先做同小区归属确认，评价侧建设信息完整度评分，再按场景推进同房标记。</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="section-card roadmap">
+        <div class="section-head">
+          <h2>建设路径</h2>
+          <p>同小区识别属于治理能力，信息完整度评分属于数据评价能力，两条线分开建设。</p>
+        </div>
+        <div class="roadmap-steps">
+          <div class="step">
+            <div class="step-num">
+              <strong>1</strong>
+              <span>当前</span>
+            </div>
+            <div class="step-body">
+              <h4>先沉淀同小区识别</h4>
+              <p>作为治理内容，优先确认 70% 非重复候选的小区归属，提升补充房源可用性。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">
+              <strong>2</strong>
+              <span>下一步</span>
+            </div>
+            <div class="step-body">
+              <h4>建设房源信息完整度评分</h4>
+              <p>作为数据评价内容，基础属性一致时，下游优先召回信息更完整的房源。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">
+              <strong>3</strong>
+              <span>后续</span>
+            </div>
+            <div class="step-body">
+              <h4>生产化同房标记</h4>
+              <p>当去重、聚合、比价、推荐等场景明确后，再建设标记链路。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const evidenceCases = [
+      {
+        group: "确认同房", tone: "confirmed", pair: "11", community: "朗诗太湖绿珺花园", score: "95.7", area: "136.21㎡", price: "260 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "3室2厅", floor: "中楼层", price: "260 万", area: "136.21㎡", living: "assets/same-house-report/pair11-beike-living.jpg", plan: "assets/same-house-report/pair11-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "3室2厅2卫", floor: "19", price: "260 万", area: "136.21㎡", living: "assets/same-house-report/pair11-qiaofang-living.jpg", plan: "assets/same-house-report/pair11-qiaofang-plan.png" }
+        ]
+      },
+      {
+        group: "确认同房", tone: "confirmed", pair: "12", community: "朗诗太湖绿珺花园", score: "91.4", area: "126.06㎡", price: "329-330 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "3室2厅", floor: "高楼层", price: "329 万", area: "126.06㎡", living: "assets/same-house-report/pair12-beike-living.jpg", plan: "assets/same-house-report/pair12-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "3室2厅2卫", floor: "27", price: "330 万", area: "126.06㎡", living: "assets/same-house-report/pair12-qiaofang-living.jpg", plan: "assets/same-house-report/pair12-qiaofang-plan.png" }
+        ]
+      },
+      {
+        group: "确认同房", tone: "confirmed", pair: "14", community: "朗诗太湖绿珺花园", score: "91.4", area: "102.38㎡", price: "248 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "3室2厅", floor: "中楼层", price: "248 万", area: "102.38㎡", living: "assets/same-house-report/pair14-beike-living.jpg", plan: "assets/same-house-report/pair14-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "3室2厅1卫", floor: "12", price: "248 万", area: "102.38㎡", living: "assets/same-house-report/pair14-qiaofang-living.jpg", plan: "assets/same-house-report/pair14-qiaofang-plan.jpg" }
+        ]
+      },
+      {
+        group: "确认同房", tone: "confirmed", pair: "19", community: "西园里", score: "91.4", area: "46.30-46.31㎡", price: "42-42.5 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "1室1厅", floor: "高楼层", price: "42 万", area: "46.31㎡", living: "assets/same-house-report/pair19-beike-living.jpg", plan: "assets/same-house-report/pair19-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "1室1厅1卫", floor: "7", price: "42.5 万", area: "46.3㎡", living: "assets/same-house-report/pair19-qiaofang-living.jpg", plan: "assets/same-house-report/pair19-qiaofang-plan.png" }
+        ]
+      },
+      {
+        group: "确认同房", tone: "confirmed", pair: "13", community: "朗诗太湖绿珺花园", score: "91.4", area: "158.68㎡", price: "287 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "4室2厅", floor: "高楼层", price: "287 万", area: "158.68㎡", living: "assets/same-house-report/pair13-beike-living.jpg", plan: "assets/same-house-report/pair13-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "4室2厅2卫", floor: "29", price: "287 万", area: "158.68㎡", living: "assets/same-house-report/pair13-qiaofang-living.jpg", plan: "assets/same-house-report/pair13-qiaofang-plan.png" }
+        ]
+      },
+      {
+        group: "确认同房", tone: "confirmed", pair: "21", community: "长江国际雅园", score: "91.4", area: "88.6㎡", price: "169-172 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "3室2厅", floor: "低楼层", price: "172 万", area: "88.6㎡", living: "assets/same-house-report/pair21-beike-living.jpg", plan: "assets/same-house-report/pair21-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "3室2厅2卫", floor: "3", price: "169 万", area: "88.6㎡", living: "assets/same-house-report/pair21-qiaofang-living.jpg", plan: "assets/same-house-report/pair21-qiaofang-plan.png" }
+        ]
+      },
+      {
+        group: "确认同房", tone: "confirmed", pair: "24", community: "长江国际雅园", score: "91.4", area: "98.92㎡", price: "132 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "2室2厅", floor: "中楼层", price: "132 万", area: "98.92㎡", living: "assets/same-house-report/pair24-beike-living.jpg", plan: "assets/same-house-report/pair24-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "2室2厅1卫", floor: "12", price: "132 万", area: "98.92㎡", living: "assets/same-house-report/pair24-qiaofang-living.jpg", plan: "assets/same-house-report/pair24-qiaofang-plan.png" }
+        ]
+      },
+      {
+        group: "确认同房", tone: "confirmed", pair: "26", community: "西溪碧桂园", score: "95.7", area: "137.41㎡", price: "150 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "4室2厅", floor: "低楼层", price: "150 万", area: "137.41㎡", living: "assets/same-house-report/pair26-beike-living.jpg", plan: "assets/same-house-report/pair26-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "4室2厅2卫", floor: "2", price: "150 万", area: "137.41㎡", living: "assets/same-house-report/pair26-qiaofang-living.jpg", plan: "assets/same-house-report/pair26-qiaofang-plan.png" }
+        ]
+      },
+      {
+        group: "确认同房", tone: "confirmed", pair: "36", community: "蠡湖金茂府", score: "91.4", area: "173.88㎡", price: "570-576 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "4室2厅", floor: "低楼层", price: "570 万", area: "173.88㎡", living: "assets/same-house-report/pair36-beike-living.jpg", plan: "assets/same-house-report/pair36-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "4室2厅3卫", floor: "2", price: "576 万", area: "173.88㎡", living: "assets/same-house-report/pair36-qiaofang-living.jpg", plan: "assets/same-house-report/pair36-qiaofang-plan.png" }
+        ]
+      },
+      {
+        group: "确认同房", tone: "confirmed", pair: "37", community: "蠡湖金茂府", score: "91.4", area: "114.03㎡", price: "290 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "3室2厅", floor: "低楼层", price: "290 万", area: "114.03㎡", living: "assets/same-house-report/pair37-beike-living.jpg", plan: "assets/same-house-report/pair37-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "3室2厅2卫", floor: "3", price: "290 万", area: "114.03㎡", living: "assets/same-house-report/pair37-qiaofang-living.jpg", plan: "assets/same-house-report/pair37-qiaofang-plan.png" }
+        ]
+      },
+      {
+        group: "确认同房", tone: "confirmed", pair: "48", community: "长江国际泓园", score: "91.4", area: "130.66㎡", price: "170 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "3室2厅", floor: "高楼层", price: "170 万", area: "130.66㎡", living: "assets/same-house-report/pair48-beike-living.jpg", plan: "assets/same-house-report/pair48-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "3室2厅2卫", floor: "18", price: "170 万", area: "130.66㎡", living: "assets/same-house-report/pair48-qiaofang-living.jpg", plan: "assets/same-house-report/pair48-qiaofang-plan.png" }
+        ]
+      },
+      {
+        group: "疑似同房", tone: "suspect", pair: "41", community: "尚锦城C区", score: "91.4", area: "138.27㎡", price: "198 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "3室2厅", floor: "低楼层", price: "198 万", area: "138.27㎡", living: "assets/same-house-report/pair41-beike-living.jpg", plan: "assets/same-house-report/pair41-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "3室2厅2卫", floor: "2", price: "198 万", area: "138.27㎡", living: "assets/same-house-report/pair41-qiaofang-living.jpg", plan: "assets/same-house-report/pair41-qiaofang-plan.png" }
+        ]
+      },
+      {
+        group: "疑似非同房", tone: "negative", pair: "5", community: "五洲国际工业博览城", score: "91.4", area: "60㎡", price: "40 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "2室2厅", floor: "中楼层", price: "40 万", area: "60㎡", living: "assets/same-house-report/pair5-beike-living.jpg", plan: "assets/same-house-report/pair5-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "2室2厅2卫", floor: "11", price: "40 万", area: "60㎡", living: "assets/same-house-report/pair5-qiaofang-living.jpg", plan: "assets/same-house-report/pair5-qiaofang-plan.png" }
+        ]
+      },
+      {
+        group: "无法判断", tone: "unknown", pair: "43", community: "尚锦城C区", score: "91.4", area: "89.6㎡", price: "130 万",
+        sources: [
+          { platform: "Beike", role: "来源 A", houseType: "2室2厅", floor: "低楼层", price: "130 万", area: "89.6㎡", living: "assets/same-house-report/pair43-beike-living.jpg", plan: "assets/same-house-report/pair43-beike-plan.jpg" },
+          { platform: "Qiaofang", role: "来源 B", houseType: "2室2厅1卫", floor: "9", price: "130 万", area: "89.6㎡", living: "", plan: "" }
+        ]
+      }
+    ];
+
+    const groups = [
+      { id: "group-confirmed", name: "确认同房", tone: "confirmed" },
+      { id: "group-suspect", name: "疑似同房", tone: "suspect" },
+      { id: "group-negative", name: "疑似非同房", tone: "negative" },
+      { id: "group-unknown", name: "无法判断", tone: "unknown" }
+    ];
+
+    function imageBox(src, label, missingText) {
+      if (!src) {
+        return `<div class="image-box failed"><div class="image-fallback">${missingText}</div></div>`;
+      }
+      return `<div class="image-box"><img src="${src}" alt="${label}" loading="lazy"><div class="image-fallback">图片加载失败<br>${src}</div></div>`;
+    }
+
+    function sourceCard(source, kind, pair) {
+      const src = source[kind];
+      const kindLabel = kind === "living" ? "实景图" : "户型图";
+      const missing = kind === "living" ? "living_room_picture 字段为空或不可用" : "house_type_diagram 字段为空或不可用";
+      return `
+        <section class="source-card">
+          <div class="source-top"><strong>${source.platform}</strong><span>${source.role}</span></div>
+          ${imageBox(src, `样例${pair} ${source.platform} ${kindLabel}`, missing)}
+        </section>`;
+    }
+
+    function sourceSummary(source) {
+      return `
+        <section class="source-summary-card">
+          <div class="source-top"><strong>${source.platform}</strong><span>${source.role}</span></div>
+          <p class="source-line">${source.houseType} · ${source.floor} · ${source.area} · ${source.price}</p>
+        </section>`;
+    }
+
+    function comparisonBlock(title, fieldName, kind, item) {
+      return `
+        <div class="comparison-block">
+          <div class="comparison-title">${title}<span>字段：${fieldName}</span></div>
+          <div class="pair-grid">
+            ${item.sources.map((source) => sourceCard(source, kind, item.pair)).join("")}
+          </div>
+        </div>`;
+    }
+
+    function caseCard(item) {
+      return `
+        <article class="evidence-case">
+          <div class="case-top">
+            <div>
+              <h4>样例 ${item.pair} · ${item.community}</h4>
+              <div class="case-meta">
+                <span>人工结论：${item.group}</span>
+                <span>面积：${item.area}</span>
+                <span>总价：${item.price}</span>
+              </div>
+            </div>
+            <div class="score-box">
+              <strong>${item.score}</strong>
+              <span>候选得分</span>
+            </div>
+          </div>
+          <div class="source-summary">${item.sources.map(sourceSummary).join("")}</div>
+          <div class="comparison-stack">
+            ${comparisonBlock("实景图对比", "living_room_picture", "living", item)}
+            ${comparisonBlock("户型图对比", "house_type_diagram", "plan", item)}
+          </div>
+        </article>`;
+    }
+
+    document.getElementById("evidence-root").innerHTML = groups.map((group) => {
+      const items = evidenceCases.filter((item) => item.group === group.name);
+      return `
+        <div class="evidence-group" id="${group.id}">
+          <div class="group-head">
+            <h3 class="group-title">${group.name}</h3>
+            <span class="tag ${group.tone}">${items.length} 组样例</span>
+          </div>
+          <div class="evidence-list">${items.map(caseCard).join("")}</div>
+        </div>`;
+    }).join("");
+
+    document.querySelectorAll(".image-box img").forEach((img) => {
+      const box = img.closest(".image-box");
+      img.addEventListener("error", () => box.classList.add("failed"), { once: true });
+      if (img.complete && img.naturalWidth === 0) {
+        box.classList.add("failed");
+      }
+    });
+  </script>
+</body>
+</html>
